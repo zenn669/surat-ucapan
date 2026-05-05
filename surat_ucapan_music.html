@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surat Untuk Kamu</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1e1e2f, #3a3a5f);
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .container {
+        position: relative;
+        width: 300px;
+        height: 200px;
+        cursor: pointer;
+    }
+    .envelope {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #e63946;
+        border-radius: 6px;
+    }
+    .flap {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #ff6b6b;
+        clip-path: polygon(0 0, 50% 50%, 100% 0);
+        transform-origin: top;
+        transition: transform 0.8s ease;
+        z-index: 2;
+    }
+    .letter {
+        position: absolute;
+        width: 90%;
+        height: 90%;
+        background: #fff;
+        top: 5%;
+        left: 5%;
+        border-radius: 6px;
+        padding: 15px;
+        box-sizing: border-box;
+        transform: translateY(100%);
+        transition: transform 1s ease;
+    }
+    .open .flap {
+        transform: rotateX(180deg);
+    }
+    .open .letter {
+        transform: translateY(-40%);
+    }
+    .music-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #ffffff;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 12px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" onclick="openEnvelope(this)">
+    <div class="envelope"></div>
+    <div class="flap"></div>
+    <div class="letter">
+        <h2>Dear ______,</h2>
+        <p>
+            Aku nggak jago nulis, tapi aku jago mikirin kamu diam-diam.<br><br>
+            Semoga hari kamu selalu baik, tapi kalau lagi nggak baik…
+            aku harap kamu inget ada seseorang yang diam-diam peduli.
+        </p>
+        <p>With love,<br>______</p>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="https://files.catbox.moe/8c9x9l.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">Play Music 🎵</button>
+
+<script>
+function openEnvelope(el) {
+    el.classList.toggle("open");
+}
+
+function toggleMusic() {
+    var music = document.getElementById("music");
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+</script>
+
+</body>
+</html>
